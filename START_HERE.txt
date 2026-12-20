@@ -1,0 +1,30 @@
+NeuroLearn FINAL v4 - kaise chalana hai (Windows, VS Code)
+
+PEHLE: purane neurolearn-web folder ko delete karo, naya zip alag folder me extract karo.
+
+1. VS Code: File > Open Folder > neurolearn-web
+2. Terminal: Ctrl + `
+3. Ye 4 commands ek ek karke:
+     python -m venv venv
+     venv\Scripts\activate
+     pip install -r requirements.txt
+     uvicorn server.main:app --reload
+4. Chrome/Edge me kholo: http://localhost:8000  ->  Sign up (age/terms ka box tick karna padega)
+
+AI JAWAB (har field): .env.example ka naam .env karo, console.groq.com se free key lo, GROQ_API_KEY= ke baad paste karo,
+server band (Ctrl+C) karke command 4 dobara chalao.
+Bina key ke bhi chalta hai: practice quizzes, mock exam, dashboard, camera, voice.
+
+NAYA IS VERSION ME
+- Mock exam (Practice tab): timer, score, topic-wise report
+- Photo se sawal (tutor me 🖼️): .env me LLM_VISION_MODEL daalo (provider ka vision model)
+- AI jawab live (word by word) stream hote hain
+- Daily goal, classes (teacher/school), email verification, password reset
+- PostgreSQL support (DATABASE_URL), question cache, admin stats
+- Privacy/Terms pages: static/legal/ me [BRACKETED] hissa apne naam se bharo
+
+PASSWORD BHOOL GAYE: Login screen par "Forgot password?" dabao. Local PC par link seedha screen par aata hai. Online site par SMTP chahiye; owner ke liye: python -m server.admin reset-password email@x.com
+ONLINE LAGANA: DEPLOY.md padho.   TEST CHALANE: python tests/test_api.py
+
+ERROR: "running scripts is disabled" -> Set-ExecutionPolicy -Scope Process Bypass | "python not found" -> py -m venv venv
+Baaki error ka poora text Claude ko bhejo.

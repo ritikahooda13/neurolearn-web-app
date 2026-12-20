@@ -1,0 +1,17 @@
+{
+  "name": "NeuroLearn — Adaptive AI Tutor",
+  "short_name": "NeuroLearn",
+  "description": "A personal AI tutor that adapts to what you know, remembers what you forget, and teaches in your language.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#6d4aff",
+  "categories": ["education"],
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

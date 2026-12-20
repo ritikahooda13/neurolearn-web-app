@@ -1,0 +1,17 @@
+# Render Blueprint (written but NOT deployed by me; check Render's current plan names/prices)
+databases:
+  - name: neurolearn-db
+    plan: basic-256mb
+services:
+  - type: web
+    name: neurolearn
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NEURO_ENV, value: production }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: NEURO_SECRET, generateValue: true }
+      - { key: DATABASE_URL, fromDatabase: { name: neurolearn-db, property: connectionString } }
+      - { key: GROQ_API_KEY, sync: false }
+      - { key: APP_URL, sync: false }
