@@ -1,12 +1,25 @@
-"""Tiny SMTP mailer (optional). Configure SMTP_HOST/PORT/USER/PASS/FROM in .env to enable password-reset emails."""
+"""Optional email delivery over SMTP or Brevo's HTTPS API."""
 import asyncio
 import os
 import smtplib
 from email.message import EmailMessage
 
+import httpx
+
+
+BREVO_API_URL = "https://api.brevo.com/v3/smtp/email"
+
+
+def _brevo_sender() -> str:
+    return os.getenv("BREVO_SENDER") or os.getenv("SMTP_FROM") or ""
+
+
+def _brevo_configured() -> bool:
+    return bool(os.getenv("BREVO_API_KEY") and _brevo_sender())
+
 
 def configured() -> bool:
-    return bool(os.getenv("SMTP_HOST"))
+    return _brevo_configured() or bool(os.getenv("SMTP_HOST"))
 
 
 def _send(to: str, subject: str, body: str):
@@ -26,4 +39,22 @@ def _send(to: str, subject: str, body: str):
 
 
 async def send(to: str, subject: str, body: str):
+    api_key = os.getenv("BREVO_API_KEY")
+    if api_key and _brevo_sender():
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.post(
+                BREVO_API_URL,
+                headers={"api-key": api_key, "accept": "application/json"},
+                json={
+                    "sender": {
+                        "name": os.getenv("BREVO_SENDER_NAME", "NeuroLearn"),
+                        "email": _brevo_sender(),
+                    },
+                    "to": [{"email": to}],
+                    "subject": subject,
+                    "textContent": body,
+                },
+            )
+            response.raise_for_status()
+        return
     await asyncio.to_thread(_send, to, subject, body)

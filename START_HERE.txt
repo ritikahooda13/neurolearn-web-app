@@ -23,7 +23,7 @@ NAYA IS VERSION ME
 - PostgreSQL support (DATABASE_URL), question cache, admin stats
 - Privacy/Terms pages: static/legal/ me [BRACKETED] hissa apne naam se bharo
 
-PASSWORD BHOOL GAYE: Login screen par "Forgot password?" dabao. Local PC par link seedha screen par aata hai. Online site par SMTP chahiye; owner ke liye: python -m server.admin reset-password email@x.com
+PASSWORD BHOOL GAYE: Login screen par "Forgot password?" dabao. Local PC par link seedha screen par aata hai. Online site par SMTP ya Brevo HTTPS API configure karo (Render Free par SMTP blocked hai); details DEPLOY.md me hain. Owner ke liye: python -m server.admin reset-password email@x.com
 ONLINE LAGANA: DEPLOY.md padho.   TEST CHALANE: python tests/test_api.py
 
 ERROR: "running scripts is disabled" -> Set-ExecutionPolicy -Scope Process Bypass | "python not found" -> py -m venv venv

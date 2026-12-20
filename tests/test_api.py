@@ -224,6 +224,30 @@ with TestClient(app) as c:
     ok(box and "#reset=" in box[0] and "Reset your NeuroLearn password" in box[0], "reset email delivered through a real SMTP server")
     for k in ("SMTP_HOST","SMTP_PORT","SMTP_TLS","SMTP_FROM"): os.environ.pop(k)
 
+    # Brevo HTTPS API delivery
+    os.environ.update(BREVO_API_KEY="test-api-key", BREVO_SENDER="sender@example.test")
+    api_request = {}
+    class FakeResponse:
+        def raise_for_status(self): pass
+    class FakeAsyncClient:
+        def __init__(self, timeout): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): pass
+        async def post(self, url, headers, json):
+            api_request.update(url=url, headers=headers, json=json)
+            return FakeResponse()
+    _real_async_client = mailer.httpx.AsyncClient
+    mailer.httpx.AsyncClient = FakeAsyncClient
+    try:
+        asyncio.run(mailer.send("a@x.com", "Reset your NeuroLearn password", "Open reset link"))
+    finally:
+        mailer.httpx.AsyncClient = _real_async_client
+    ok(api_request["url"] == mailer.BREVO_API_URL and api_request["headers"]["api-key"] == "test-api-key"
+       and api_request["json"]["sender"]["email"] == "sender@example.test"
+       and api_request["json"]["to"] == [{"email":"a@x.com"}], "password-reset email uses Brevo HTTPS API")
+    ok(mailer.configured(), "Brevo API key and verified sender configure email")
+    for k in ("BREVO_API_KEY","BREVO_SENDER"): os.environ.pop(k)
+
     # ---- NEW: brute-force + daily AI quota
     M._auth_hits.clear(); codes=[c.post("/api/auth/login", json={"email":"zz@x.com","password":"wrongwrong"}).status_code for _ in range(17)]
     ok(codes[:15]==[401]*15 and codes[15]==429, "login brute-force limited after 15 tries (429)")

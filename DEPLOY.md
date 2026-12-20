@@ -6,7 +6,7 @@ HTTPS is required for camera and microphone. GitHub Pages / Streamlit Cloud cann
 2. **Render**: New -> Blueprint -> pick the repo (reads `render.yaml`: web service + PostgreSQL). Set `GROQ_API_KEY` and `APP_URL` (your https URL).
    Railway / Fly.io / any Docker host also work. Start command: `uvicorn server.main:app --host 0.0.0.0 --port $PORT`.
 3. Use **PostgreSQL** (`DATABASE_URL`) for real users. SQLite is only for local use; on most hosts its file is wiped at every redeploy.
-4. Email (verification + password reset): set `SMTP_*` (e.g. a transactional-mail provider). Without SMTP verification is skipped.
+4. Email (verification + password reset): configure either `SMTP_*` or `BREVO_API_KEY` plus `BREVO_SENDER`. Render Free blocks outbound SMTP, so use Brevo's HTTPS API there. Register and verify the sender address with the provider; follow its domain-authentication requirements.
 5. Edit `static/legal/privacy.html` and `terms.html` ([BRACKETED] parts) and have a lawyer review them before launch.
 6. Admin numbers: set `ADMIN_EMAILS`, sign in with that account, open `/api/admin/stats`.
 
